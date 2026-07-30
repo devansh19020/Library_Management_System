@@ -1,0 +1,304 @@
+@{
+    ViewData["Title"] = "Teacher Dashboard";
+
+    var userName =
+        Context.Session.GetString("UserName") ?? "Teacher";
+}
+
+
+<section class="role-hero teacher-hero">
+
+    <div class="role-hero-content">
+
+        <span class="role-badge">
+
+            <i class="fa-solid fa-chalkboard-user"></i>
+            FACULTY PORTAL
+
+        </span>
+
+        <h1>
+            Good to see you, @userName
+        </h1>
+
+        <p>
+            Access academic resources, explore publications
+            and manage your reading material from one place.
+        </p>
+
+
+        <div class="hero-actions">
+
+            <a asp-controller="Books"
+               asp-action="Index"
+               class="hero-primary-btn">
+
+                Browse Resources
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+
+            <a asp-controller="Reports"
+               asp-action="Index"
+               class="hero-secondary-btn">
+
+                <i class="fa-solid fa-chart-line"></i>
+                Reading Analytics
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-decoration">
+
+        <div class="hero-book">
+            <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="modern-stats">
+
+    <div class="modern-stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-book"></i>
+            </div>
+
+            <span class="stat-label">
+                Academic Resources
+            </span>
+
+        </div>
+
+        <h2>@ViewBag.BooksBorrowed</h2>
+
+        <p>Books currently explored</p>
+
+        <div class="stat-progress">
+            <span style="width: 70%"></span>
+        </div>
+
+    </div>
+
+
+    <div class="modern-stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                <i class="fa-regular fa-newspaper"></i>
+            </div>
+
+            <span class="stat-label">
+                Publications
+            </span>
+
+        </div>
+
+        <h2>@ViewBag.MagazinesBorrowed</h2>
+
+        <p>Magazines explored</p>
+
+        <div class="stat-progress">
+            <span style="width: 50%"></span>
+        </div>
+
+    </div>
+
+
+    <div class="modern-stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-newspaper"></i>
+            </div>
+
+            <span class="stat-label">
+                News
+            </span>
+
+        </div>
+
+        <h2>@ViewBag.NewspapersRead</h2>
+
+        <p>Newspapers read</p>
+
+        <div class="stat-progress">
+            <span style="width: 55%"></span>
+        </div>
+
+    </div>
+
+
+    <div class="modern-stat-card preference-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-star"></i>
+            </div>
+
+            <span class="stat-label">
+                Interest
+            </span>
+
+        </div>
+
+        <h3>@ViewBag.FavouriteGenre</h3>
+
+        <p>Most explored category</p>
+
+    </div>
+
+</div>
+
+
+<section class="dashboard-section">
+
+    <div class="modern-section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+                FACULTY LIBRARY
+            </span>
+
+            <h2>Explore academic resources</h2>
+
+            <p>
+                Access library resources for teaching,
+                learning and research.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="explore-grid">
+
+        <a asp-controller="Books"
+           asp-action="Index"
+           class="explore-card">
+
+            <div class="explore-number">01</div>
+
+            <div class="explore-icon">
+                <i class="fa-solid fa-book"></i>
+            </div>
+
+            <h3>Books & References</h3>
+
+            <p>
+                Browse academic books, programming
+                resources and reference material.
+            </p>
+
+            <span>
+                Explore resources
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+
+        </a>
+
+
+        <a asp-controller="Magazines"
+           asp-action="Index"
+           class="explore-card">
+
+            <div class="explore-number">02</div>
+
+            <div class="explore-icon">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+
+            <h3>Magazines</h3>
+
+            <p>
+                Follow developments in technology,
+                business, science and education.
+            </p>
+
+            <span>
+                Browse publications
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+
+        </a>
+
+
+        <a asp-controller="Newspapers"
+           asp-action="Index"
+           class="explore-card">
+
+            <div class="explore-number">03</div>
+
+            <div class="explore-icon">
+                <i class="fa-solid fa-newspaper"></i>
+            </div>
+
+            <h3>Daily News</h3>
+
+            <p>
+                Keep up with current affairs and
+                important daily developments.
+            </p>
+
+            <span>
+                Read newspapers
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="reading-insight">
+
+    <div class="insight-left">
+
+        <div class="insight-small-icon">
+            <i class="fa-solid fa-chart-simple"></i>
+        </div>
+
+        <div>
+
+            <span>YOUR READING PROFILE</span>
+
+            <h2>
+                Most explored: @ViewBag.FavouriteGenre
+            </h2>
+
+            <p>
+                Your analytics change automatically as you
+                borrow and explore more library resources.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <a asp-controller="Reports"
+       asp-action="Index">
+
+        View analytics
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </a>
+
+</section>

@@ -1,0 +1,427 @@
+@model LibraryManagementSystem.Models.Book
+
+@{
+    ViewData["Title"] = "Add New Book";
+}
+
+<div class="add-book-page">
+
+    <!-- HEADER -->
+
+    <div class="add-book-header">
+
+        <div class="add-book-title">
+
+            <div class="add-book-label">
+                <i class="fa-solid fa-shield-halved"></i>
+                LIBRARIAN PORTAL
+            </div>
+
+            <h1>Add New Book</h1>
+
+            <p>
+                Add a new title to your library collection.
+            </p>
+
+        </div>
+
+        <a asp-controller="Books"
+           asp-action="Index"
+           class="book-back-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Collection
+
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="add-book-layout">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="book-form-card">
+
+            <div class="form-card-heading">
+
+                <div class="form-heading-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <div>
+                    <h2>Book Details</h2>
+
+                    <p>
+                        Enter the information for the new book.
+                    </p>
+                </div>
+
+            </div>
+
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="add-book-error">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    @ViewBag.Error
+
+                </div>
+            }
+
+
+            <form asp-controller="Books"
+                  asp-action="Create"
+                  method="post">
+
+
+                <!-- TITLE -->
+
+                <div class="book-field">
+
+                    <label asp-for="Title">
+                        Book Title
+                        <span>*</span>
+                    </label>
+
+                    <div class="book-input-box">
+
+                        <i class="fa-solid fa-book"></i>
+
+                        <input asp-for="Title"
+                               id="bookTitleInput"
+                               placeholder="e.g. The Psychology of Money"
+                               autocomplete="off" />
+
+                    </div>
+
+                    <small>
+                        Enter the complete title of the book.
+                    </small>
+
+                </div>
+
+
+                <!-- AUTHOR -->
+
+                <div class="book-field">
+
+                    <label asp-for="Author">
+                        Author
+                        <span>*</span>
+                    </label>
+
+                    <div class="book-input-box">
+
+                        <i class="fa-solid fa-user-pen"></i>
+
+                        <input asp-for="Author"
+                               id="bookAuthorInput"
+                               placeholder="e.g. Morgan Housel"
+                               autocomplete="off" />
+
+                    </div>
+
+                    <small>
+                        Enter the name of the author.
+                    </small>
+
+                </div>
+
+
+                <!-- CATEGORY -->
+
+                <div class="book-field">
+
+                    <label asp-for="Category">
+                        Genre / Category
+                        <span>*</span>
+                    </label>
+
+                    <div class="book-input-box">
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        <select asp-for="Category"
+                                id="bookCategoryInput">
+
+                            <option value="">
+                                Select a category
+                            </option>
+
+                            <option value="Fiction">
+                                Fiction
+                            </option>
+
+                            <option value="Romance">
+                                Romance
+                            </option>
+
+                            <option value="Mystery">
+                                Mystery
+                            </option>
+
+                            <option value="Programming">
+                                Programming
+                            </option>
+
+                            <option value="Computer Science">
+                                Computer Science
+                            </option>
+
+                            <option value="Self Development">
+                                Self Development
+                            </option>
+
+                            <option value="Science">
+                                Science
+                            </option>
+
+                            <option value="History">
+                                History
+                            </option>
+
+                            <option value="Biography">
+                                Biography
+                            </option>
+
+                        </select>
+
+                        <i class="fa-solid fa-chevron-down select-arrow"></i>
+
+                    </div>
+
+                    <small>
+                        Choose the category that best describes the book.
+                    </small>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <div class="availability-preview">
+
+                    <div class="availability-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <strong>Available by default</strong>
+
+                        <p>
+                            New books are automatically marked
+                            as available for borrowing.
+                        </p>
+                    </div>
+
+                    <span>Available</span>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="book-form-actions">
+
+                    <a asp-controller="Books"
+                       asp-action="Index"
+                       class="book-cancel-btn">
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="book-save-btn">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Add to Library
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="book-form-sidebar">
+
+
+            <!-- PREVIEW -->
+
+            <div class="book-preview-card">
+
+                <div class="preview-label">
+                    LIVE PREVIEW
+                </div>
+
+                <div class="preview-book-cover">
+
+                    <div class="preview-book-pattern"></div>
+
+                    <div class="preview-book-content">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                        <h3 id="previewTitle">
+                            Book Title
+                        </h3>
+
+                        <p id="previewAuthor">
+                            Author Name
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="preview-details">
+
+                    <span id="previewCategory">
+                        Uncategorized
+                    </span>
+
+                    <div class="preview-status">
+
+                        <i class="fa-solid fa-circle"></i>
+                        Available
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="add-book-tip">
+
+                <div class="tip-icon">
+                    <i class="fa-regular fa-lightbulb"></i>
+                </div>
+
+                <div>
+
+                    <h4>Collection Tip</h4>
+
+                    <p>
+                        Use accurate titles, author names and
+                        categories to make books easier for
+                        students and teachers to discover.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEPS -->
+
+            <div class="book-process-card">
+
+                <span class="process-label">
+                    WHAT HAPPENS NEXT?
+                </span>
+
+                <div class="process-item">
+
+                    <div>1</div>
+
+                    <p>
+                        Book is added to the collection
+                    </p>
+
+                </div>
+
+                <div class="process-line"></div>
+
+                <div class="process-item">
+
+                    <div>2</div>
+
+                    <p>
+                        Status is set to Available
+                    </p>
+
+                </div>
+
+                <div class="process-line"></div>
+
+                <div class="process-item">
+
+                    <div>3</div>
+
+                    <p>
+                        Students and teachers can borrow it
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const titleInput =
+        document.getElementById("bookTitleInput");
+
+    const authorInput =
+        document.getElementById("bookAuthorInput");
+
+    const categoryInput =
+        document.getElementById("bookCategoryInput");
+
+
+    const previewTitle =
+        document.getElementById("previewTitle");
+
+    const previewAuthor =
+        document.getElementById("previewAuthor");
+
+    const previewCategory =
+        document.getElementById("previewCategory");
+
+
+    titleInput.addEventListener("input", function () {
+
+        previewTitle.textContent =
+            this.value.trim() || "Book Title";
+
+    });
+
+
+    authorInput.addEventListener("input", function () {
+
+        previewAuthor.textContent =
+            this.value.trim() || "Author Name";
+
+    });
+
+
+    categoryInput.addEventListener("change", function () {
+
+        previewCategory.textContent =
+            this.value || "Uncategorized";
+
+    });
+
+</script>

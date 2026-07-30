@@ -1,0 +1,403 @@
+@model UserAnalytics
+
+@{
+    ViewData["Title"] = "Reports";
+
+    var bookLabels =
+        string.Join(
+            ",",
+            Model.BookGenres.Keys
+                .Select(x => $"'{x}'")
+        );
+
+    var bookValues =
+        string.Join(
+            ",",
+            Model.BookGenres.Values
+        );
+
+
+    var magazineLabels =
+        string.Join(
+            ",",
+            Model.MagazinePreferences.Keys
+                .Select(x => $"'{x}'")
+        );
+
+    var magazineValues =
+        string.Join(
+            ",",
+            Model.MagazinePreferences.Values
+        );
+}
+
+
+<section class="report-heading">
+
+    <div>
+
+        <h1>
+            <i class="fa-solid fa-chart-line"></i>
+            Reading Analytics
+        </h1>
+
+        <p>
+            Insights based on your library activity and
+            reading preferences.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<div class="report-stats">
+
+    <div class="report-stat-card">
+
+        <div class="report-stat-icon">
+            <i class="fa-solid fa-book-open"></i>
+        </div>
+
+        <div>
+            <span>Books Borrowed</span>
+            <h2>@Model.TotalBooksBorrowed</h2>
+        </div>
+
+    </div>
+
+
+    <div class="report-stat-card">
+
+        <div class="report-stat-icon">
+            <i class="fa-regular fa-newspaper"></i>
+        </div>
+
+        <div>
+            <span>Magazines Borrowed</span>
+            <h2>@Model.TotalMagazinesBorrowed</h2>
+        </div>
+
+    </div>
+
+
+    <div class="report-stat-card">
+
+        <div class="report-stat-icon">
+            <i class="fa-solid fa-newspaper"></i>
+        </div>
+
+        <div>
+            <span>Newspapers Read</span>
+            <h2>@Model.TotalNewspapersRead</h2>
+        </div>
+
+    </div>
+
+
+    <div class="report-stat-card">
+
+        <div class="report-stat-icon">
+            <i class="fa-solid fa-heart"></i>
+        </div>
+
+        <div>
+            <span>Favourite Genre</span>
+            <h3>@ViewBag.FavouriteGenre</h3>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PERSONAL INSIGHT -->
+
+<section class="insight-card">
+
+    <div class="insight-icon">
+        <i class="fa-solid fa-lightbulb"></i>
+    </div>
+
+    <div>
+
+        <span>Your Reading Insight</span>
+
+        @if (Model.TotalBooksBorrowed == 0)
+        {
+            <h2>
+                Start borrowing books to discover your
+                reading preferences.
+            </h2>
+        }
+        else
+        {
+            <h2>
+                You currently prefer
+                <strong>@ViewBag.FavouriteGenre</strong>
+                books.
+            </h2>
+        }
+
+        @if (Model.TotalMagazinesBorrowed > 0)
+        {
+            <p>
+                Your most explored magazine category is
+                <strong>@ViewBag.FavouriteMagazine</strong>.
+            </p>
+        }
+
+    </div>
+
+</section>
+
+
+<!-- CHARTS -->
+
+<div class="analytics-grid">
+
+    <section class="chart-card">
+
+        <div class="chart-header">
+
+            <div>
+                <h2>Book Genre Preference</h2>
+                <p>Genres based on books you borrowed</p>
+            </div>
+
+            <i class="fa-solid fa-book"></i>
+
+        </div>
+
+        @if (Model.BookGenres.Any())
+        {
+            <div class="chart-container">
+                <canvas id="bookGenreChart"></canvas>
+            </div>
+        }
+        else
+        {
+            <div class="empty-chart">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                <p>
+                    Borrow some books to generate your
+                    genre chart.
+                </p>
+
+            </div>
+        }
+
+    </section>
+
+
+    <section class="chart-card">
+
+        <div class="chart-header">
+
+            <div>
+                <h2>Magazine Preference</h2>
+                <p>Categories of magazines you explore</p>
+            </div>
+
+            <i class="fa-regular fa-newspaper"></i>
+
+        </div>
+
+        @if (Model.MagazinePreferences.Any())
+        {
+            <div class="chart-container">
+                <canvas id="magazineChart"></canvas>
+            </div>
+        }
+        else
+        {
+            <div class="empty-chart">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                <p>
+                    Borrow magazines to generate your
+                    preference chart.
+                </p>
+
+            </div>
+        }
+
+    </section>
+
+</div>
+
+
+<!-- ACTIVITY -->
+
+<section class="chart-card">
+
+    <div class="chart-header">
+
+        <div>
+            <h2>Library Activity</h2>
+            <p>Comparison of your reading activities</p>
+        </div>
+
+        <i class="fa-solid fa-chart-simple"></i>
+
+    </div>
+
+    <div class="activity-chart-container">
+        <canvas id="activityChart"></canvas>
+    </div>
+
+</section>
+
+
+@section Scripts {
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    const bookLabels = [@Html.Raw(bookLabels)];
+    const bookValues = [@bookValues];
+
+    const magazineLabels = [@Html.Raw(magazineLabels)];
+    const magazineValues = [@magazineValues];
+
+
+    if (document.getElementById("bookGenreChart")) {
+
+        new Chart(
+            document.getElementById("bookGenreChart"),
+            {
+                type: "doughnut",
+
+                data: {
+                    labels: bookLabels,
+
+                    datasets: [{
+                        data: bookValues,
+
+                        backgroundColor: [
+                            "#08783b",
+                            "#35a85b",
+                            "#76c98b",
+                            "#d5a637",
+                            "#4f8edc",
+                            "#9856c7"
+                        ],
+
+                        borderWidth: 0
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            }
+        );
+    }
+
+
+    if (document.getElementById("magazineChart")) {
+
+        new Chart(
+            document.getElementById("magazineChart"),
+            {
+                type: "bar",
+
+                data: {
+                    labels: magazineLabels,
+
+                    datasets: [{
+                        label: "Magazines",
+                        data: magazineValues,
+
+                        backgroundColor: "#139447",
+
+                        borderRadius: 7
+                    }]
+                },
+
+                options: {
+
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    }
+                }
+            }
+        );
+    }
+
+
+    new Chart(
+        document.getElementById("activityChart"),
+        {
+            type: "bar",
+
+            data: {
+
+                labels: [
+                    "Books",
+                    "Magazines",
+                    "Newspapers"
+                ],
+
+                datasets: [{
+
+                    label: "Activity",
+
+                    data: [
+                        @Model.TotalBooksBorrowed,
+                        @Model.TotalMagazinesBorrowed,
+                        @Model.TotalNewspapersRead
+                    ],
+
+                    backgroundColor: [
+                        "#08783b",
+                        "#35a85b",
+                        "#76c98b"
+                    ],
+
+                    borderRadius: 8
+                }]
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        }
+    );
+
+</script>
+
+}

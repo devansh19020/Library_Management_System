@@ -1,0 +1,126 @@
+@model List<Newspaper>
+
+@{
+    ViewData["Title"] = "Newspapers";
+}
+
+<section class="content-panel">
+
+    <div class="section-title">
+
+        <div class="title-with-icon">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-newspaper"></i>
+            </div>
+
+            <div>
+                <h2>Newspapers</h2>
+                <p>Read today's newspapers available in the library.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="category-tabs">
+
+        <button class="category active">All</button>
+        <button class="category">English</button>
+        <button class="category">Hindi</button>
+
+    </div>
+
+
+    <div class="table-tools">
+
+        <div class="table-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text"
+                   id="newspaperSearch"
+                   onkeyup="searchTable('newspaperSearch', 'newspaperTable')"
+                   placeholder="Search newspaper..." />
+
+        </div>
+
+        <button class="filter-button">
+            <i class="fa-solid fa-filter"></i>
+            Filter
+        </button>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table class="library-table"
+               id="newspaperTable">
+
+            <thead>
+
+                <tr>
+                    <th>Newspaper</th>
+                    <th>Language</th>
+                    <th>Publication Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                @foreach (var newspaper in Model)
+                {
+                    <tr>
+
+                        <td>
+                            <strong>@newspaper.Name</strong>
+                        </td>
+
+                        <td>@newspaper.Language</td>
+
+                        <td>@newspaper.Date</td>
+
+                        <td>
+                            <span class="status available">
+                                Available
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <button type="button"
+                                    class="read-button"
+                                    onclick="readNewspaper('@newspaper.Name')">
+
+                                <i class="fa-regular fa-eye"></i>
+                                Read
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="table-footer">
+
+        <span>
+            Showing @Model.Count newspapers
+        </span>
+
+    </div>
+
+</section>

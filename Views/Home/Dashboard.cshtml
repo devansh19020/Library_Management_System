@@ -1,0 +1,304 @@
+@{
+    ViewData["Title"] = "Student Dashboard";
+
+    var userName =
+        Context.Session.GetString("UserName") ?? "Student";
+}
+
+
+<!-- HERO -->
+
+<section class="role-hero student-hero">
+
+    <div class="role-hero-content">
+
+        <span class="role-badge">
+            <i class="fa-solid fa-graduation-cap"></i>
+            STUDENT PORTAL
+        </span>
+
+        <h1>
+            Welcome back, @userName
+        </h1>
+
+        <p>
+            Discover new ideas, continue your reading journey
+            and keep track of everything you explore.
+        </p>
+
+
+        <div class="hero-actions">
+
+            <a asp-controller="Books"
+               asp-action="Index"
+               class="hero-primary-btn">
+
+                Explore Library
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+            <a asp-controller="Reports"
+               asp-action="Index"
+               class="hero-secondary-btn">
+
+                <i class="fa-solid fa-chart-line"></i>
+                My Reading Report
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-decoration">
+
+        <div class="hero-book">
+            <i class="fa-solid fa-book-open"></i>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<div class="modern-stats">
+
+    <div class="modern-stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+
+            <span class="stat-label">
+                Books
+            </span>
+
+        </div>
+
+        <h2>@ViewBag.BooksBorrowed</h2>
+
+        <p>Books borrowed</p>
+
+        <div class="stat-progress">
+            <span style="width: 60%"></span>
+        </div>
+
+    </div>
+
+
+    <div class="modern-stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                <i class="fa-regular fa-newspaper"></i>
+            </div>
+
+            <span class="stat-label">
+                Magazines
+            </span>
+
+        </div>
+
+        <h2>@ViewBag.MagazinesBorrowed</h2>
+
+        <p>Magazines explored</p>
+
+        <div class="stat-progress">
+            <span style="width: 40%"></span>
+        </div>
+
+    </div>
+
+
+    <div class="modern-stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-newspaper"></i>
+            </div>
+
+            <span class="stat-label">
+                News
+            </span>
+
+        </div>
+
+        <h2>@ViewBag.NewspapersRead</h2>
+
+        <p>Newspapers read</p>
+
+        <div class="stat-progress">
+            <span style="width: 50%"></span>
+        </div>
+
+    </div>
+
+
+    <div class="modern-stat-card preference-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+
+            <span class="stat-label">
+                Preference
+            </span>
+
+        </div>
+
+        <h3>@ViewBag.FavouriteGenre</h3>
+
+        <p>Your favourite genre</p>
+
+    </div>
+
+</div>
+
+
+<!-- EXPLORE -->
+
+<section class="dashboard-section">
+
+    <div class="modern-section-heading">
+
+        <div>
+            <span class="eyebrow">DISCOVER</span>
+            <h2>What do you want to explore?</h2>
+            <p>Everything in your library is just one click away.</p>
+        </div>
+
+    </div>
+
+
+    <div class="explore-grid">
+
+        <a asp-controller="Books"
+           asp-action="Index"
+           class="explore-card">
+
+            <div class="explore-number">01</div>
+
+            <div class="explore-icon">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+
+            <h3>Books</h3>
+
+            <p>
+                Discover fiction, programming,
+                romance, mystery and much more.
+            </p>
+
+            <span>
+                Browse collection
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+
+        </a>
+
+
+        <a asp-controller="Magazines"
+           asp-action="Index"
+           class="explore-card">
+
+            <div class="explore-number">02</div>
+
+            <div class="explore-icon">
+                <i class="fa-regular fa-newspaper"></i>
+            </div>
+
+            <h3>Magazines</h3>
+
+            <p>
+                Explore technology, business,
+                science, lifestyle and news.
+            </p>
+
+            <span>
+                Explore magazines
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+
+        </a>
+
+
+        <a asp-controller="Newspapers"
+           asp-action="Index"
+           class="explore-card">
+
+            <div class="explore-number">03</div>
+
+            <div class="explore-icon">
+                <i class="fa-solid fa-newspaper"></i>
+            </div>
+
+            <h3>Newspapers</h3>
+
+            <p>
+                Stay informed with today's
+                English and Hindi newspapers.
+            </p>
+
+            <span>
+                Read today's news
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- READING INSIGHT -->
+
+<section class="reading-insight">
+
+    <div class="insight-left">
+
+        <div class="insight-small-icon">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+
+        <div>
+
+            <span>PERSONAL INSIGHT</span>
+
+            <h2>
+                Your reading journey is taking shape.
+            </h2>
+
+            <p>
+                Your current favourite category is
+                <strong>@ViewBag.FavouriteGenre</strong>.
+                Continue exploring to discover more about
+                your reading preferences.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <a asp-controller="Reports"
+       asp-action="Index">
+
+        View full analytics
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </a>
+
+</section>

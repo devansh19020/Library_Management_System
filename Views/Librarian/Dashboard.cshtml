@@ -1,0 +1,335 @@
+@{
+    ViewData["Title"] = "Librarian Dashboard";
+
+    var userName =
+        Context.Session.GetString("UserName") ?? "Librarian";
+}
+
+
+<section class="role-hero librarian-hero">
+
+    <div class="role-hero-content">
+
+        <span class="role-badge">
+
+            <i class="fa-solid fa-shield-halved"></i>
+            LIBRARIAN ADMINISTRATION
+
+        </span>
+
+        <h1>
+            Welcome, @userName
+        </h1>
+
+        <p>
+            Manage resources, monitor circulation and keep
+            your entire library organised from one workspace.
+        </p>
+
+
+        <div class="hero-actions">
+
+            <a asp-controller="Books"
+               asp-action="Index"
+               class="hero-primary-btn">
+
+                Manage Library
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+            <a asp-controller="Reports"
+               asp-action="Index"
+               class="hero-secondary-btn">
+
+                <i class="fa-solid fa-chart-column"></i>
+                Library Analytics
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-decoration">
+
+        <div class="hero-book">
+            <i class="fa-solid fa-book-open-reader"></i>
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="modern-stats">
+
+    <div class="modern-stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-book"></i>
+            </div>
+
+            <span class="stat-label">
+                Collection
+            </span>
+
+        </div>
+
+        <h2>@ViewBag.TotalBooks</h2>
+        <p>Total books</p>
+
+    </div>
+
+
+    <div class="modern-stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                <i class="fa-regular fa-newspaper"></i>
+            </div>
+
+            <span class="stat-label">
+                Magazines
+            </span>
+
+        </div>
+
+        <h2>@ViewBag.TotalMagazines</h2>
+        <p>Available magazines</p>
+
+    </div>
+
+
+    <div class="modern-stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-newspaper"></i>
+            </div>
+
+            <span class="stat-label">
+                Newspapers
+            </span>
+
+        </div>
+
+        <h2>@ViewBag.TotalNewspapers</h2>
+        <p>Daily publications</p>
+
+    </div>
+
+
+    <div class="modern-stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-right-left"></i>
+            </div>
+
+            <span class="stat-label">
+                Circulation
+            </span>
+
+        </div>
+
+        <h2>@ViewBag.IssuedItems</h2>
+        <p>Currently issued</p>
+
+    </div>
+
+</div>
+
+
+<section class="dashboard-section">
+
+    <div class="modern-section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+                ADMINISTRATION
+            </span>
+
+            <h2>Library Management</h2>
+
+            <p>
+                Manage your entire library collection
+                from one place.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="admin-action-grid">
+
+        <a asp-controller="Books"
+           asp-action="Index"
+           class="admin-action-card">
+
+            <div class="admin-action-icon">
+                <i class="fa-solid fa-book"></i>
+            </div>
+
+            <div>
+
+                <h3>Manage Books</h3>
+
+                <p>
+                    Add, update and maintain
+                    the book collection.
+                </p>
+
+                <span>
+                    Open collection
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <a asp-controller="Magazines"
+           asp-action="Index"
+           class="admin-action-card">
+
+            <div class="admin-action-icon">
+                <i class="fa-regular fa-newspaper"></i>
+            </div>
+
+            <div>
+
+                <h3>Manage Magazines</h3>
+
+                <p>
+                    Maintain magazine issues,
+                    categories and availability.
+                </p>
+
+                <span>
+                    Manage magazines
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <a asp-controller="Newspapers"
+           asp-action="Index"
+           class="admin-action-card">
+
+            <div class="admin-action-icon">
+                <i class="fa-solid fa-newspaper"></i>
+            </div>
+
+            <div>
+
+                <h3>Manage Newspapers</h3>
+
+                <p>
+                    Maintain daily newspaper
+                    records and availability.
+                </p>
+
+                <span>
+                    Manage newspapers
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <a href="#"
+           class="admin-action-card">
+
+            <div class="admin-action-icon">
+                <i class="fa-solid fa-right-left"></i>
+            </div>
+
+            <div>
+
+                <h3>Issue & Return</h3>
+
+                <p>
+                    Process borrowed and
+                    returned library resources.
+                </p>
+
+                <span>
+                    Open circulation
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <a href="#"
+           class="admin-action-card">
+
+            <div class="admin-action-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div>
+
+                <h3>Members</h3>
+
+                <p>
+                    Manage student and
+                    faculty library accounts.
+                </p>
+
+                <span>
+                    Manage members
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <a asp-controller="Reports"
+           asp-action="Index"
+           class="admin-action-card">
+
+            <div class="admin-action-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <div>
+
+                <h3>Analytics</h3>
+
+                <p>
+                    Understand borrowing trends
+                    and library activity.
+                </p>
+
+                <span>
+                    View analytics
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</section>

@@ -1,0 +1,362 @@
+@model LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Login - Library Management System</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/login.css" />
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <!-- LEFT SIDE -->
+
+    <section class="login-left">
+
+        <div class="left-overlay"></div>
+
+        <div class="left-content">
+
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <span>Library Management System</span>
+            </div>
+
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <i class="fa-solid fa-leaf"></i>
+                    Digital Library
+                </div>
+
+                <h1>
+                    Discover.
+                    <br />
+                    Learn.
+                    <br />
+                    <span>Grow.</span>
+                </h1>
+
+                <p>
+                    Your gateway to books, magazines and newspapers.
+                    Explore knowledge and manage your library experience
+                    from one place.
+                </p>
+
+
+                <div class="features">
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <div>
+                            <strong>Explore Books</strong>
+                            <small>Discover books from multiple categories</small>
+                        </div>
+                    </div>
+
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fa-regular fa-newspaper"></i>
+                        </div>
+
+                        <div>
+                            <strong>Latest Magazines</strong>
+                            <small>Browse and borrow available magazines</small>
+                        </div>
+                    </div>
+
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-newspaper"></i>
+                        </div>
+
+                        <div>
+                            <strong>Daily Newspapers</strong>
+                            <small>Stay informed with today's newspapers</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="left-footer">
+                © 2026 Library Management System
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDE -->
+
+    <section class="login-right">
+
+        <div class="login-container">
+
+            <div class="mobile-logo">
+                <i class="fa-solid fa-book-open"></i>
+                Library Management
+            </div>
+
+
+            <div class="login-heading">
+
+                <div class="welcome-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <h2>Welcome Back</h2>
+
+                <p>
+                    Sign in to continue to your library
+                </p>
+
+            </div>
+
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="error-message">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    @ViewBag.Error
+
+                </div>
+            }
+
+
+            <form asp-controller="Account"
+                  asp-action="Login"
+                  method="post"
+                  class="login-form">
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label asp-for="Name">
+                        Name
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        <input asp-for="Name"
+                               type="text"
+                               placeholder="Enter your name"
+                               autocomplete="username" />
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <div class="password-label">
+
+                        <label asp-for="Password">
+                            Password
+                        </label>
+
+                        <a href="#">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input asp-for="Password"
+                               id="password"
+                               type="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password" />
+
+                        <button type="button"
+                                class="password-toggle"
+                                onclick="togglePassword()">
+
+                            <i id="eyeIcon"
+                               class="fa-regular fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ROLE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Login As
+                    </label>
+
+                    <div class="role-options">
+
+                        <label class="role-card">
+
+                            <input asp-for="Role"
+                                   type="radio"
+                                   value="Student"
+                                   checked />
+
+                            <div class="role-content">
+
+                                <div class="role-icon">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+
+                                <span>Student</span>
+
+                            </div>
+
+                        </label>
+
+
+                        <label class="role-card">
+
+                            <input asp-for="Role"
+                                   type="radio"
+                                   value="Teacher" />
+
+                            <div class="role-content">
+
+                                <div class="role-icon">
+                                    <i class="fa-solid fa-chalkboard-user"></i>
+                                </div>
+
+                                <span>Teacher</span>
+
+                            </div>
+
+                        </label>
+
+
+                        <label class="role-card">
+
+                            <input asp-for="Role"
+                                   type="radio"
+                                   value="Librarian" />
+
+                            <div class="role-content">
+
+                                <div class="role-icon">
+                                    <i class="fa-solid fa-book"></i>
+                                </div>
+
+                                <span>Librarian</span>
+
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button type="submit"
+                        class="login-button">
+
+                    <span>Sign In</span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <div class="security-message">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <span>
+                    Secure access to your library account
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+    function togglePassword() {
+
+        const password =
+            document.getElementById("password");
+
+        const icon =
+            document.getElementById("eyeIcon");
+
+
+        if (password.type === "password") {
+
+            password.type = "text";
+
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+
+        }
+        else {
+
+            password.type = "password";
+
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+
+        }
+    }
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,194 @@
+@model List<Magazine>
+
+@{
+    ViewData["Title"] = "Magazines";
+}
+
+<section class="content-panel">
+
+    <div class="section-title">
+
+        <div class="title-with-icon">
+
+            <div class="section-icon">
+                <i class="fa-regular fa-newspaper"></i>
+            </div>
+
+            <div>
+                <h2>Magazines</h2>
+                <p>Browse all magazines available in the library.</p>
+            </div>
+
+        </div>
+
+        <button class="add-button">
+            <i class="fa-solid fa-plus"></i>
+            Add New Magazine
+        </button>
+
+    </div>
+
+
+    <div class="category-tabs">
+
+        <button class="category active">All</button>
+        <button class="category">News</button>
+        <button class="category">Science & Technology</button>
+        <button class="category">Business</button>
+        <button class="category">Education</button>
+        <button class="category">Lifestyle</button>
+
+    </div>
+
+
+    <div class="table-tools">
+
+        <div class="table-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text"
+                   id="magazineSearch"
+                   onkeyup="searchTable('magazineSearch', 'magazineTable')"
+                   placeholder="Search magazine by title or author..." />
+
+        </div>
+
+        <button class="filter-button">
+            <i class="fa-solid fa-filter"></i>
+            Filter
+        </button>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table class="library-table"
+               id="magazineTable">
+
+            <thead>
+
+                <tr>
+                    <th>Title</th>
+                    <th>Author / Publisher</th>
+                    <th>Publication Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                @foreach (var magazine in Model)
+                {
+                    <tr>
+
+                        <td>
+                            <strong>@magazine.Title</strong>
+                        </td>
+
+                        <td>@magazine.Author</td>
+
+                        <td>@magazine.Date</td>
+
+                        <td>
+
+                            @if (magazine.IsBorrowed)
+                            {
+                                <span class="status borrowed">
+                                    Borrowed
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="status available">
+                                    Available
+                                </span>
+                            }
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="action-group">
+
+                                <button class="icon-button">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+
+
+                                @if (magazine.IsBorrowed)
+                                {
+                                    <form asp-controller="Magazines"
+                                          asp-action="Return"
+                                          method="post">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@magazine.Id" />
+
+                                        <button type="submit"
+                                                class="return-button">
+
+                                            <i class="fa-solid fa-rotate-left"></i>
+                                            Return
+
+                                        </button>
+
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-controller="Magazines"
+                                          asp-action="Borrow"
+                                          method="post">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@magazine.Id" />
+
+                                        <button type="submit"
+                                                class="borrow-button">
+
+                                            <i class="fa-solid fa-book"></i>
+                                            Borrow
+
+                                        </button>
+
+                                    </form>
+                                }
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="table-footer">
+
+        <span>
+            Showing @Model.Count magazines
+        </span>
+
+        <div class="pagination">
+            <button>‹</button>
+            <button class="active">1</button>
+            <button>2</button>
+            <button>›</button>
+        </div>
+
+    </div>
+
+</section>

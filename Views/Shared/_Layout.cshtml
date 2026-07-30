@@ -1,0 +1,206 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@{
+    var userName = Context.Session.GetString("UserName") ?? "User";
+    var role = Context.Session.GetString("Role") ?? "Student";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <title>@ViewData["Title"] - Library Management System</title>
+
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+
+            <span>Library Management System</span>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="top-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                       id="globalSearch"
+                       placeholder="Search books or magazines..." />
+            </div>
+
+            <button class="notification-btn">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <div class="profile">
+
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <strong>@userName</strong>
+                    <small>@role</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <nav class="sidebar-nav">
+
+                <a asp-controller="Home"
+                   asp-action="Dashboard"
+                   class="nav-item">
+
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+
+                </a>
+
+
+                <a asp-controller="Books"
+                   asp-action="Index"
+                   class="nav-item">
+
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Books</span>
+
+                </a>
+
+
+                <a asp-controller="Magazines"
+                   asp-action="Index"
+                   class="nav-item">
+
+                    <i class="fa-regular fa-newspaper"></i>
+                    <span>Magazines</span>
+
+                </a>
+
+
+                <a asp-controller="Newspapers"
+                   asp-action="Index"
+                   class="nav-item">
+
+                    <i class="fa-solid fa-newspaper"></i>
+                    <span>Newspapers</span>
+
+                </a>
+
+
+                <a href="#"
+                   class="nav-item">
+
+                    <i class="fa-solid fa-table-cells-large"></i>
+                    <span>Categories</span>
+
+                </a>
+
+
+                <a href="#"
+                   class="nav-item">
+
+                    <i class="fa-solid fa-right-left"></i>
+                    <span>Issue / Return</span>
+
+                </a>
+
+
+                <a asp-controller="Reports"
+   asp-action="Index"
+   class="nav-item">
+
+    <i class="fa-solid fa-chart-column"></i>
+    <span>Reports</span>
+
+</a>
+
+
+                <a href="#"
+                   class="nav-item">
+
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="help-card">
+
+                    <div class="help-icon">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+
+                    <h4>Need Help?</h4>
+
+                    <p>
+                        Contact the librarian if you have any problems.
+                    </p>
+
+                    <button>
+                        <i class="fa-solid fa-headphones"></i>
+                        Contact Us
+                    </button>
+
+                </div>
+
+
+                <a asp-controller="Account"
+                   asp-action="Logout"
+                   class="logout-link">
+
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    Logout
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            @RenderBody()
+
+        </main>
+
+    </div>
+
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

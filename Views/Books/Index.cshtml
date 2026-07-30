@@ -1,0 +1,392 @@
+@model List<LibraryManagementSystem.Models.Book>
+
+@{
+    ViewData["Title"] = "Books";
+
+    var role = Context.Session.GetString("Role") ?? "Student";
+}
+
+
+<div class="books-management-page">
+
+    <!-- =====================================
+         MAIN CARD
+    ====================================== -->
+
+    <div class="books-management-card">
+
+
+        <!-- HEADER -->
+
+        <div class="books-page-heading">
+
+            <div>
+
+                <h1>Books</h1>
+
+                @if (role == "Librarian")
+                {
+                    <p>Manage your library collection</p>
+                }
+                else
+                {
+                    <p>Browse and borrow books from the library</p>
+                }
+
+            </div>
+
+
+            @if (role == "Librarian")
+            {
+                <a asp-controller="Books"
+                   asp-action="Create"
+                   class="books-add-button">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add New Book
+
+                </a>
+            }
+
+        </div>
+
+
+        <!-- SUCCESS MESSAGE -->
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="books-success">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                @TempData["Success"]
+
+            </div>
+        }
+
+
+        <!-- SEARCH AREA -->
+
+        <div class="books-search-section">
+
+            <div class="books-search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                       id="bookSearch"
+                       placeholder="Search by title, author or ISBN..."
+                       onkeyup="filterBooks()" />
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             TABLE
+        ====================================== -->
+
+        <div class="books-table-container">
+
+            <table class="books-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>TITLE</th>
+
+                        <th>AUTHOR</th>
+
+                        <th>ISBN</th>
+
+                        <th>PUBLISHED DATE</th>
+
+                        <th>STATUS</th>
+
+                        <th>ACTIONS</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="booksTableBody">
+
+                    @foreach (var book in Model)
+                    {
+                        <tr class="book-table-row"
+                            data-title="@book.Title.ToLower()"
+                            data-author="@book.Author.ToLower()"
+                            data-isbn="@book.ISBN.ToLower()">
+
+
+                            <!-- TITLE -->
+
+                            <td class="book-title-cell">
+
+                                @book.Title
+
+                            </td>
+
+
+                            <!-- AUTHOR -->
+
+                            <td>
+
+                                @book.Author
+
+                            </td>
+
+
+                            <!-- ISBN -->
+
+                            <td>
+
+                                @if (string.IsNullOrWhiteSpace(book.ISBN))
+                                {
+                                    <span>-</span>
+                                }
+                                else
+                                {
+                                    @book.ISBN
+                                }
+
+                            </td>
+
+
+                            <!-- DATE -->
+
+                            <td>
+
+                                @book.PublishedDate.ToString("yyyy-MM-dd")
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                @if (book.IsBorrowed)
+                                {
+                                    <span class="books-status books-status-borrowed">
+
+                                        Borrowed
+
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="books-status books-status-available">
+
+                                        Available
+
+                                    </span>
+                                }
+
+                            </td>
+
+
+                            <!-- ACTIONS -->
+
+                            <td>
+
+                                <div class="books-actions">
+
+
+                                    <!-- VIEW -->
+
+                                    <button type="button"
+                                            class="books-icon-button books-view-button"
+                                            title="View">
+
+                                        <i class="fa-regular fa-eye"></i>
+
+                                    </button>
+
+
+                                    @if (role == "Librarian")
+                                    {
+
+                                        <!-- EDIT -->
+
+                                        <button type="button"
+                                                class="books-icon-button books-edit-button"
+                                                title="Edit">
+
+                                            <i class="fa-solid fa-pen"></i>
+
+                                        </button>
+
+
+                                        <!-- DELETE -->
+
+                                        <button type="button"
+                                                class="books-icon-button books-delete-button"
+                                                title="Delete">
+
+                                            <i class="fa-regular fa-trash-can"></i>
+
+                                        </button>
+                                    }
+
+
+                                    @if (role != "Librarian")
+                                    {
+                                        @if (book.IsBorrowed)
+                                        {
+                                            <form asp-controller="Books"
+                                                  asp-action="Return"
+                                                  method="post">
+
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@book.Id" />
+
+                                                <button type="submit"
+                                                        class="books-return-button">
+
+                                                    <i class="fa-solid fa-arrow-left"></i>
+
+                                                    Return
+
+                                                </button>
+
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <form asp-controller="Books"
+                                                  asp-action="Borrow"
+                                                  method="post">
+
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@book.Id" />
+
+                                                <button type="submit"
+                                                        class="books-borrow-button">
+
+                                                    <i class="fa-solid fa-book-open"></i>
+
+                                                    Borrow
+
+                                                </button>
+
+                                            </form>
+                                        }
+                                    }
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+
+            <!-- NO RESULT -->
+
+            <div id="booksNoResult"
+                 class="books-no-result">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <h3>No books found</h3>
+
+                <p>
+                    Try searching using another title,
+                    author or ISBN.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function filterBooks() {
+
+        const input =
+            document
+                .getElementById("bookSearch")
+                .value
+                .toLowerCase()
+                .trim();
+
+
+        const rows =
+            document.querySelectorAll(
+                ".book-table-row"
+            );
+
+
+        let visible = 0;
+
+
+        rows.forEach(function(row) {
+
+            const title =
+                row.dataset.title || "";
+
+            const author =
+                row.dataset.author || "";
+
+            const isbn =
+                row.dataset.isbn || "";
+
+
+            const matches =
+                title.includes(input) ||
+                author.includes(input) ||
+                isbn.includes(input);
+
+
+            if (matches) {
+
+                row.style.display = "";
+
+                visible++;
+
+            }
+            else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+
+        const noResult =
+            document.getElementById(
+                "booksNoResult"
+            );
+
+
+        if (visible === 0) {
+
+            noResult.style.display = "flex";
+
+        }
+        else {
+
+            noResult.style.display = "none";
+
+        }
+
+    }
+
+</script>
